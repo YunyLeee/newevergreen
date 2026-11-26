@@ -1,0 +1,44 @@
+/* 전체 배경을 차분한 톤으로 설정 */
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #f4f6f4;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1e2923;
+}
+
+/* 동글동글한 첫 화면 카드 */
+.hero-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 48px;
+  border-radius: 40px;
+  background: linear-gradient(rgba(20, 35, 28, 0.38), rgba(20, 35, 28, 0.52)),
+              url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  color: #ffffff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 36px;
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  font-weight: 700;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.92;
+}
