@@ -5,10 +5,51 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: 'S-CoreDream';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'S-CoreDream';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'S-CoreDream';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'S-CoreDream';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
-  font-family: 'NanumSquareNeo', -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.02em;
+  margin: 0;
+  background-color: #f3f6f4;
+  color: #1c2922;
+  font-family: 'S-CoreDream', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
   word-break: keep-all;
+}
+
+h1, h2, h3, h4, p, a, span, div, button, input, select, textarea {
+  font-family: inherit;
 }
 
 /* 상단 배너 */
@@ -112,59 +153,64 @@ body {
   min-height: 180px;
 }
 
-/* 첫 화면(Hero) 동글동글한 카드 */
+/* 첫 화면(Hero) 좌우 여백 없음 + 각진 풀폭 배너 + 세로 높이 확장 */
 .hero-section {
-  max-width: 1160px;
-  margin: 28px auto 0;
-  padding: 0 24px;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .hero-card {
   position: relative;
   overflow: hidden;
-  border-radius: 40px;
-  padding: 84px 48px;
+  border-radius: 0;
+  min-height: 520px; /* 세로 길이를 더 길게 잡고 싶을 때 이 숫자를 늘리세요 */
+  padding: 150px 48px; /* 첫 번째 숫자(상하 여백)를 키우면 위아래가 넓어집니다 */
   color: #ffffff;
   background-color: #183628;
-  box-shadow: 0 20px 40px rgba(24, 78, 54, 0.1);
+  box-shadow: none;
 }
-
 /* 배경 사진 + 어두운 그라데이션만 천천히 움직이는 레이어 */
+/* 배경 사진 + 어두운 그라데이션이 좌우·상하로 천천히 움직이는 레이어 */
 .hero-card::before {
   content: "";
   position: absolute;
-  inset: -6%; /* 살짝 넉넉히 잡아서 움직일 때 가장자리가 비지 않게 함 */
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
   z-index: 0;
   background:
-    linear-gradient(rgba(18, 34, 26, 0.36), rgba(18, 34, 26, 0.56)),
+    linear-gradient(rgba(18, 34, 26, 0.38), rgba(18, 34, 26, 0.58)),
     url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
-  animation: heroScenicFloat 18s ease-in-out infinite alternate;
+  animation-name: heroScenicFloat;
+  animation-duration: 14s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
   will-change: transform;
-}
-
-/* 히어로 안의 글자/버튼이 배경 위에 또렷하게 올라오도록 고정 */
-.hero-card > * {
-  position: relative;
-  z-index: 1;
 }
 
 @keyframes heroScenicFloat {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: translate3d(-2.5%, -1%, 0) scale(1.02);
   }
   50% {
-    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+    transform: translate3d(2.5%, 1%, 0) scale(1.07);
   }
   100% {
-    transform: scale(1.03) translate3d(1.2%, 0.6%, 0);
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.04);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-card::before {
-    animation: none;
-    transform: none;
-  }
+/* 히어로 안의 문구가 배경 위에 올라오고 본문 폭에 맞춰 정렬되도록 설정 */
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-badge {
@@ -172,22 +218,24 @@ body {
   padding: 8px 18px;
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
   font-size: 13px;
   font-weight: 600;
-  margin-bottom: 18px;
+  margin: 0 0 18px;
 }
 
 .hero-title {
   margin: 0 0 14px;
   font-size: 38px;
   line-height: 1.35;
+  color: #ffffff;
 }
 
 .hero-desc {
   margin: 0;
   font-size: 17px;
-  line-height: 1.6;
-  opacity: 0.94;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.94);
 }
 
 .preview-badge {
@@ -663,16 +711,15 @@ body {
   }
 }
 
-/* 오시는 길 (배경 이미지 + 글래스 카드) */
+/* 오시는 길 (밝고 청량한 해변가 풍경 배경 + 글래스 카드) */
 .location-banner {
   border-radius: 40px;
   overflow: hidden;
   background:
-    linear-gradient(120deg, rgba(14, 33, 24, 0.84) 0%, rgba(20, 48, 35, 0.68) 55%, rgba(14, 33, 24, 0.82) 100%),
-    url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
+    linear-gradient(120deg, rgba(16, 46, 38, 0.72) 0%, rgba(22, 64, 52, 0.52) 55%, rgba(16, 46, 38, 0.7) 100%),
+    url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
   box-shadow: 0 22px 44px rgba(18, 42, 31, 0.14);
 }
-
 .location-banner-overlay {
   padding: 56px 44px;
   color: #ffffff;
