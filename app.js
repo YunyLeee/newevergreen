@@ -425,21 +425,22 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const podiumData = [
+// 에버그린 버스사진
+const galleryData = [
   {
-    title: '단체 관광·힐링 투어',
-    desc: '산악회, 동호회, 가족 여행까지 편안한 이동을 책임집니다.',
-    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'
+    title: '프리미엄 대형 리무진 버스',
+    desc: '장거리 단체 여행과 VIP 의전을 위한 넉넉한 좌석과 쾌적한 실내 공간',
+    image: 'images/bus.jpg'
   },
   {
-    title: '기업 통근·정기 셔틀',
-    desc: '정시성과 쾌적함을 갖춘 맞춤형 정기 운행 노선을 지원합니다.',
-    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80'
+    title: '안전하고 정시 운행하는 통근·셔틀',
+    desc: '철저한 차량 정비와 베테랑 승무원이 함께하는 맞춤형 정기 노선',
+    image: 'images/buses.jpg'
   },
   {
-    title: '학교·기관·의전 배차',
-    desc: '현장 답사와 안전 점검을 바탕으로 신뢰할 수 있는 운행을 제공합니다.',
-    image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80'
+    title: '전국 어디든 떠나는 힐링 투어',
+    desc: '산악회, 동호회, 학교·기관 행사까지 일정에 맞춘 편안한 이동',
+    image: 'images/buses_2.jpg'
   }
 ];
 
@@ -448,23 +449,21 @@ const podiumDots = document.getElementById('podiumDots');
 const podiumPrevBtn = document.getElementById('podiumPrevBtn');
 const podiumNextBtn = document.getElementById('podiumNextBtn');
 
-if (podiumTrack && podiumData.length === 3) {
-  let rankOneIndex = 0; // 현재 1위(정면 중앙)로 올라온 사진 번호(0, 1, 2)
+if (podiumTrack && galleryData.length === 3) {
+  let activeIdx = 0; // 현재 가운데 정면에 크게 보일 사진 번호 (0, 1, 2)
 
-  function renderPodium() {
+  function renderGallery() {
     podiumTrack.innerHTML = '';
 
-    podiumData.forEach((item, idx) => {
-      // rankOneIndex 기준으로 1위(0), 2위(1), 3위(2) 순위 계산
-      const offset = (idx - rankOneIndex + 3) % 3;
-      const rankNumber = offset + 1; // 1, 2, 3
+    galleryData.forEach((item, idx) => {
+      // activeIdx면 가운데(1), 다음 사진이면 오른쪽(3), 이전 사진이면 왼쪽(2) 배치
+      const pos = ((idx - activeIdx + 3) % 3) + 1;
 
       const card = document.createElement('article');
-      card.className = `podium-card is-rank-${rankNumber}`;
+      card.className = `podium-card is-rank-${pos}`;
       card.innerHTML = `
         <img src="${item.image}" alt="${item.title}" />
-        <div class="podium-card-overlay">
-          <span class="podium-rank-badge">${rankNumber}위</span>
+        <div class="podium-card-overlay" style="justify-content: flex-end;">
           <div>
             <h3 class="podium-card-title">${item.title}</h3>
             <p class="podium-card-desc">${item.desc}</p>
@@ -472,11 +471,11 @@ if (podiumTrack && podiumData.length === 3) {
         </div>
       `;
 
-      // 2위·3위 카드를 눌러도 정면 1위로 올라오게 연결
-      if (rankNumber !== 1) {
+      // 양옆에 반쯤 보이는 사진을 클릭하면 가운데로 이동
+      if (pos !== 1) {
         card.addEventListener('click', () => {
-          rankOneIndex = idx;
-          renderPodium();
+          activeIdx = idx;
+          renderGallery();
         });
       }
 
@@ -485,14 +484,14 @@ if (podiumTrack && podiumData.length === 3) {
 
     if (podiumDots) {
       podiumDots.innerHTML = '';
-      podiumData.forEach((_, idx) => {
+      galleryData.forEach((item, idx) => {
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = `podium-dot ${idx === rankOneIndex ? 'is-active' : ''}`;
-        dot.setAttribute('aria-label', `${idx + 1}번째 사진 보기`);
+        dot.className = `podium-dot ${idx === activeIdx ? 'is-active' : ''}`;
+        dot.setAttribute('aria-label', `${item.title} 사진 보기`);
         dot.addEventListener('click', () => {
-          rankOneIndex = idx;
-          renderPodium();
+          activeIdx = idx;
+          renderGallery();
         });
         podiumDots.appendChild(dot);
       });
@@ -501,17 +500,17 @@ if (podiumTrack && podiumData.length === 3) {
 
   if (podiumPrevBtn) {
     podiumPrevBtn.addEventListener('click', () => {
-      rankOneIndex = (rankOneIndex - 1 + 3) % 3;
-      renderPodium();
+      activeIdx = (activeIdx - 1 + 3) % 3;
+      renderGallery();
     });
   }
 
   if (podiumNextBtn) {
     podiumNextBtn.addEventListener('click', () => {
-      rankOneIndex = (rankOneIndex + 1) % 3;
-      renderPodium();
+      activeIdx = (activeIdx + 1) % 3;
+      renderGallery();
     });
   }
 
-  renderPodium();
+  renderGallery();
 }

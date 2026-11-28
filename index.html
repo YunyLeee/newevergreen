@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <!-- 반응형 웹사이트 만들기 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://hangeul.pstatic.net/hangeul_static/css/nanum-square-neo.css" rel="stylesheet">
   <title>뉴에버그린관광 | 편안하고 품격 있는 여정</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -63,9 +64,90 @@
         <p class="section-sub">항목에 커서를 올리면 세부 운영 특징을 확인하실 수 있습니다.</p>
       </div>
 
-      <div class="business-layout">
-        <ul class="business-list" id="businessList" aria-label="사업분야 목록"></ul>
-        <div class="business-detail" id="businessDetail"></div>
+      <div class="business-grid">
+        <!-- 1. 통근·셔틀버스 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="기업 통근 및 정기 셔틀버스" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 10h18M7 18v2M17 18v2"/><circle cx="7.5" cy="14" r="1"/><circle cx="16.5" cy="14" r="1"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>기업 통근 · 정기 셔틀</h3>
+            <p>출퇴근 시간에 맞춘 정시 운행과 쾌적한 차량 관리로 임직원 이동 편의를 지원합니다.</p>
+          </div>
+        </article>
+
+        <!-- 2. 국내 단체 관광 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="국내 단체 관광 및 힐링 투어" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l6-8 4 5 3-4 5 7H3z"/><circle cx="17" cy="6" r="2"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>국내 단체 관광 · 테마 투어</h3>
+            <p>산악회, 동호회, 가족·친목 모임까지 전국 명소와 일정에 맞춘 맞춤형 여행 배차를 제공합니다.</p>
+          </div>
+        </article>
+
+        <!-- 3. 학교·학원·체험학습 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="학교 현장체험학습 및 수학여행" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3L2 8l10 5 10-5-10-5z"/><path d="M6 10.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>학교 · 현장체험학습 · 수학여행</h3>
+            <p>사전 안전 점검과 경력 승무원 배정으로 학생과 인솔 교사 모두가 안심할 수 있는 운행을 약속합니다.</p>
+          </div>
+        </article>
+
+        <!-- 4. 관공서·기업 행사·워크숍 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="관공서 및 기업 워크숍·세미나" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>관공서 · 기업 워크숍 · 세미나</h3>
+            <p>다수 차량 동시 배차와 구간별 순환 셔틀 운영으로 대규모 행사 이동을 매끄럽게 조율합니다.</p>
+          </div>
+        </article>
+
+        <!-- 5. 공항·KTX 연계 및 VIP 의전 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=800&q=80" alt="공항 및 KTX 연계 VIP 의전" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1.1 6L12 16.3 6.4 19.2l1.1-6L3 8.9 9 8l3-6z"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>공항 · KTX 연계 · VIP 의전</h3>
+            <p>인천·무안공항 픽업 및 주요 역 연계 이동, 귀빈 의전까지 품격 있는 리무진 서비스를 지원합니다.</p>
+          </div>
+        </article>
+
+        <!-- 6. 골프·결혼식·경조사 대절 -->
+        <article class="business-card">
+          <div class="business-thumb">
+            <img src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=80" alt="골프 모임 및 결혼식 하객 버스 대절" />
+            <span class="business-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 019-3.2A5.2 5.2 0 0121 12c-2 4.5-9 9-9 9z"/></svg>
+            </span>
+          </div>
+          <div class="business-body">
+            <h3>골프 투어 · 결혼식 · 경조사 대절</h3>
+            <p>하객 단체 이동부터 골프장 라운딩 일정까지 출발지·경유지 맞춤 픽업으로 편리하게 모십니다.</p>
+          </div>
+        </article>
       </div>
     </section>
     
@@ -120,9 +202,9 @@
     <!-- 1·2·3위 포디움 사진 슬라이더 -->
     <section id="podium-showcase" class="content-section podium-section">
       <div class="section-heading">
-        <span class="section-tag">TOP 3 HIGHLIGHT</span>
-        <h2 class="section-title">대표 추천 코스 &amp; 차량</h2>
-        <p class="section-sub">좌우 버튼을 눌러 1·2·3위 포인트를 순서대로 살펴보세요.</p>
+        <span class="section-tag">New Evergreen Tour Bus</span>
+        <h2 class="section-title">뉴에버그린관광 버스사진</h2>
+        <p class="section-sub">최신형 프리미엄 리무진 차량 보유</p>
       </div>
 
       <div class="podium-stage" aria-label="1·2·3위 사진 슬라이더">
