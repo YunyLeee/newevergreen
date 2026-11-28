@@ -247,3 +247,47 @@ if (businessList && businessDetail) {
 
   renderBusinessDetail(businessData[0]);
 }
+
+const awardsData = [
+  {
+    year: '2025',
+    title: '안전운행 우수 운수업체 표창',
+    org: '교통안전 관련 기관'
+  },
+  {
+    year: '2024',
+    title: '관광서비스 품질 인증 우수상',
+    org: '지역 관광진흥협의회'
+  },
+  {
+    year: '2023',
+    title: '무사고 안전관리 모범기업 선정',
+    org: '전세버스운송사업조합'
+  },
+  {
+    year: '2022',
+    title: '고객만족 친절운행 우수기업 표창',
+    org: '지역 경제·관광 협회'
+  },
+  {
+    year: '2021',
+    title: '친환경·정비우수 차량관리 인증',
+    org: '교통환경안전센터'
+  }
+];
+
+const awardsTrack = document.getElementById('awardsTrack');
+
+if (awardsTrack) {
+  const loopItems = [...awardsData, ...awardsData];
+  loopItems.forEach((award) => {
+    const card = document.createElement('article');
+    card.className = 'award-card';
+    card.innerHTML = `
+      <span class="award-year">${award.year}</span>
+      <h3 class="award-title">${award.title}</h3>
+      <p class="award-org">${award.org}</p>
+    `;
+    awardsTrack.appendChild(card);
+  });
+}
