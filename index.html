@@ -2,20 +2,56 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- 반응형 웹사이트 만들기 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>뉴에버그린관광</title>
+  <title>뉴에버그린관광 | 편안하고 품격 있는 여정</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- 1. 상단 배너 구역 -->
-  <header>
-    <nav>회사소개 / 소식공고 / 이용안내</nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">뉴에버그린관광</a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <ul class="nav-list">
+          <li class="nav-item" data-group="company">
+            <button type="button" class="nav-trigger">회사소개</button>
+          </li>
+          <li class="nav-item" data-group="notice">
+            <button type="button" class="nav-trigger">소식공고</button>
+          </li>
+          <li class="nav-item" data-group="guide">
+            <button type="button" class="nav-trigger">이용안내</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- 커서를 올릴 때 나타나는 메가 배너 패널 -->
+    <div class="mega-panel" id="megaPanel">
+      <div class="mega-inner">
+        <ul class="sub-menu-list" id="subMenuList"></ul>
+        <div class="sub-preview-box" id="subPreviewBox">
+          <p class="preview-hint">하위 메뉴에 커서를 올리면 해당 페이지 미리보기가 나타납니다.</p>
+        </div>
+      </div>
+    </div>
   </header>
 
   <!-- 2. 본문 구역 -->
   <main>
-    <section id="hero">첫 화면 풍경과 문구</section>
+    <!-- 첫 화면 풍경과 문구 -->
+    <section id="hero" class="hero-section">
+      <div class="hero-card">
+        <span class="hero-badge">NEW EVERGREEN TOUR</span>
+        <h1 class="hero-title">설레는 길 위에서 만나는<br>가장 편안한 쉼표, 뉴에버그린관광</h1>
+        <p class="hero-desc">안전한 운행과 세심한 배려로 여러분의 모든 여정에 품격을 더합니다.</p>
+      </div>
+    </section>
+
+    <!-- 이후 차례로 채울 메인 섹션들 -->
     <section id="business">사업분야 소개</section>
     <section id="awards">수상내역</section>
     <section id="inquiry">버스대절 문의하기</section>
