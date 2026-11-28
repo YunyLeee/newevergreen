@@ -424,3 +424,94 @@ document.addEventListener('keydown', (event) => {
     closeInquiryModal();
   }
 });
+
+const podiumData = [
+  {
+    title: '단체 관광·힐링 투어',
+    desc: '산악회, 동호회, 가족 여행까지 편안한 이동을 책임집니다.',
+    image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80'
+  },
+  {
+    title: '기업 통근·정기 셔틀',
+    desc: '정시성과 쾌적함을 갖춘 맞춤형 정기 운행 노선을 지원합니다.',
+    image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80'
+  },
+  {
+    title: '학교·기관·의전 배차',
+    desc: '현장 답사와 안전 점검을 바탕으로 신뢰할 수 있는 운행을 제공합니다.',
+    image: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80'
+  }
+];
+
+const podiumTrack = document.getElementById('podiumTrack');
+const podiumDots = document.getElementById('podiumDots');
+const podiumPrevBtn = document.getElementById('podiumPrevBtn');
+const podiumNextBtn = document.getElementById('podiumNextBtn');
+
+if (podiumTrack && podiumData.length === 3) {
+  let rankOneIndex = 0; // 현재 1위(정면 중앙)로 올라온 사진 번호(0, 1, 2)
+
+  function renderPodium() {
+    podiumTrack.innerHTML = '';
+
+    podiumData.forEach((item, idx) => {
+      // rankOneIndex 기준으로 1위(0), 2위(1), 3위(2) 순위 계산
+      const offset = (idx - rankOneIndex + 3) % 3;
+      const rankNumber = offset + 1; // 1, 2, 3
+
+      const card = document.createElement('article');
+      card.className = `podium-card is-rank-${rankNumber}`;
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.title}" />
+        <div class="podium-card-overlay">
+          <span class="podium-rank-badge">${rankNumber}위</span>
+          <div>
+            <h3 class="podium-card-title">${item.title}</h3>
+            <p class="podium-card-desc">${item.desc}</p>
+          </div>
+        </div>
+      `;
+
+      // 2위·3위 카드를 눌러도 정면 1위로 올라오게 연결
+      if (rankNumber !== 1) {
+        card.addEventListener('click', () => {
+          rankOneIndex = idx;
+          renderPodium();
+        });
+      }
+
+      podiumTrack.appendChild(card);
+    });
+
+    if (podiumDots) {
+      podiumDots.innerHTML = '';
+      podiumData.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `podium-dot ${idx === rankOneIndex ? 'is-active' : ''}`;
+        dot.setAttribute('aria-label', `${idx + 1}번째 사진 보기`);
+        dot.addEventListener('click', () => {
+          rankOneIndex = idx;
+          renderPodium();
+        });
+        podiumDots.appendChild(dot);
+      });
+    }
+  }
+
+  if (podiumPrevBtn) {
+    podiumPrevBtn.addEventListener('click', () => {
+      rankOneIndex = (rankOneIndex - 1 + 3) % 3;
+      renderPodium();
+    });
+  }
+
+  if (podiumNextBtn) {
+    podiumNextBtn.addEventListener('click', () => {
+      rankOneIndex = (rankOneIndex + 1) % 3;
+      renderPodium();
+    });
+  }
+
+  renderPodium();
+}

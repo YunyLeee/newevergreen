@@ -121,13 +121,51 @@ body {
 }
 
 .hero-card {
+  position: relative;
+  overflow: hidden;
   border-radius: 40px;
   padding: 84px 48px;
   color: #ffffff;
+  background-color: #183628;
+  box-shadow: 0 20px 40px rgba(24, 78, 54, 0.1);
+}
+
+/* 배경 사진 + 어두운 그라데이션만 천천히 움직이는 레이어 */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: -6%; /* 살짝 넉넉히 잡아서 움직일 때 가장자리가 비지 않게 함 */
+  z-index: 0;
   background:
     linear-gradient(rgba(18, 34, 26, 0.36), rgba(18, 34, 26, 0.56)),
     url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
-  box-shadow: 0 20px 40px rgba(24, 78, 54, 0.1);
+  animation: heroScenicFloat 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* 히어로 안의 글자/버튼이 배경 위에 또렷하게 올라오도록 고정 */
+.hero-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes heroScenicFloat {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1.2%, 0.6%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card::before {
+    animation: none;
+    transform: none;
+  }
 }
 
 .hero-badge {
@@ -981,3 +1019,204 @@ body {
   background-color: #113b28 !important;
   transform: translateY(-1px);
 }
+
+/* 1·2·3위 포디움 슬라이더 */
+.podium-stage {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 0 20px;
+  overflow: hidden;
+  border-radius: 36px;
+}
+
+.podium-track {
+  position: relative;
+  height: 430px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.podium-card {
+  position: absolute;
+  bottom: 0;
+  width: 60%;
+  max-width: 660px;
+  height: 360px;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(18, 42, 31, 0.16);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    box-shadow 0.4s ease;
+  cursor: pointer;
+  background-color: #184e36;
+}
+
+.podium-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.podium-card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 33, 24, 0.18) 0%,
+    rgba(14, 33, 24, 0.35) 50%,
+    rgba(14, 33, 24, 0.86) 100%
+  );
+  color: #ffffff;
+}
+
+.podium-rank-badge {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #184e36;
+}
+
+.podium-card-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.podium-card-desc {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* 1위: 정면 중앙 + 위쪽으로 올라와 크게 강조 */
+.podium-card.is-rank-1 {
+  z-index: 3;
+  height: 405px;
+  transform: translate3d(0, -18px, 0) scale(1);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 26px 52px rgba(18, 42, 31, 0.24);
+}
+
+/* 2위: 살짝 아래 + 왼쪽에서 반쯤 보이게 */
+.podium-card.is-rank-2 {
+  z-index: 2;
+  height: 330px;
+  transform: translate3d(-68%, 14px, 0) scale(0.9);
+  opacity: 0.88;
+  filter: brightness(0.86);
+}
+
+/* 3위: 살짝 아래 + 오른쪽에서 반쯤 보이게 */
+.podium-card.is-rank-3 {
+  z-index: 2;
+  height: 330px;
+  transform: translate3d(68%, 14px, 0) scale(0.9);
+  opacity: 0.88;
+  filter: brightness(0.86);
+}
+
+/* 좌우 이동 버튼 */
+.podium-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #184e36;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(14, 28, 21, 0.18);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.podium-nav-btn:hover {
+  background-color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.podium-prev {
+  left: 18px;
+}
+
+.podium-next {
+  right: 18px;
+}
+
+/* 하단 인디케이터 점 */
+.podium-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.podium-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(24, 78, 54, 0.22);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.podium-dot.is-active {
+  width: 26px;
+  background-color: #184e36;
+}
+
+@media (max-width: 860px) {
+  .podium-track {
+    height: 340px;
+  }
+
+  .podium-card {
+    width: 78%;
+    height: 270px;
+  }
+
+  .podium-card.is-rank-1 {
+    height: 310px;
+    transform: translate3d(0, -12px, 0) scale(1);
+  }
+
+  .podium-card.is-rank-2 {
+    height: 250px;
+    transform: translate3d(-78%, 16px, 0) scale(0.88);
+  }
+
+  .podium-card.is-rank-3 {
+    height: 250px;
+    transform: translate3d(78%, 16px, 0) scale(0.88);
+  }
+
+  .podium-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+}
+
