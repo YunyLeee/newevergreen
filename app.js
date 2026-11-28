@@ -291,3 +291,76 @@ if (awardsTrack) {
     awardsTrack.appendChild(card);
   });
 }
+
+const noticeData = [
+  {
+    category: '안내',
+    title: '성수기 단체 대절 사전 예약 접수 안내',
+    date: '2026.11.20',
+    summary: '출발일·경유지·예상 탑승 인원을 미리 알려주시면 일정에 맞는 차량 배정과 견적을 빠르게 안내해 드립니다.'
+  },
+  {
+    category: '안전',
+    title: '전 차량 정기 안전점검 및 실내 방역 완료',
+    date: '2026.11.12',
+    summary: '승객 여러분이 안심하고 탑승하실 수 있도록 주요 장치 점검과 청결 관리를 정기적으로 진행하고 있습니다.'
+  },
+  {
+    category: '기업',
+    title: '통근·셔틀 정기 운행 노선 상담 안내',
+    date: '2026.10.28',
+    summary: '기업 출퇴근 및 기관 단체 이동을 위한 맞춤 노선 설계와 정기 계약 상담을 운영 중입니다.'
+  },
+  {
+    category: '소식',
+    title: '뉴에버그린관광 홈페이지 개편 안내',
+    date: '2026.10.15',
+    summary: '사업분야와 수상내역, 버스대절 문의 정보를 한눈에 보실 수 있도록 새 페이지를 준비했습니다.'
+  }
+];
+
+const noticeTableBody = document.getElementById('noticeTableBody');
+const noticeDetailCard = document.getElementById('noticeDetailCard');
+const noticeCount = document.getElementById('noticeCount');
+
+function renderNoticeDetail(item) {
+  if (!noticeDetailCard || !item) return;
+  noticeDetailCard.innerHTML = `
+    <div>
+      <div class="notice-detail-top">
+        <span class="notice-badge">${item.category}</span>
+        <span class="notice-date">${item.date}</span>
+      </div>
+      <h4 class="notice-detail-title">${item.title}</h4>
+      <p class="notice-detail-body">${item.summary}</p>
+    </div>
+    <p class="notice-detail-foot">세부 일정 및 견적은 버스대절 문의하기를 이용해 주세요.</p>
+  `;
+}
+
+if (noticeTableBody && noticeDetailCard) {
+  if (noticeCount) {
+    noticeCount.textContent = `총 ${noticeData.length}건`;
+  }
+
+  noticeData.forEach((item, index) => {
+    const tr = document.createElement('tr');
+    if (index === 0) tr.classList.add('is-selected');
+
+    tr.innerHTML = `
+      <td><span class="notice-badge">${item.category}</span></td>
+      <td class="notice-subject">${item.title}</td>
+      <td class="notice-date">${item.date}</td>
+    `;
+
+    tr.addEventListener('click', () => {
+      noticeTableBody.querySelectorAll('tr').forEach((row) => row.classList.remove('is-selected'));
+      tr.classList.add('is-selected');
+      renderNoticeDetail(item);
+    });
+
+    noticeTableBody.appendChild(tr);
+  });
+
+  renderNoticeDetail(noticeData[0]);
+}

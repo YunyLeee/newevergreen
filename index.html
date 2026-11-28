@@ -79,9 +79,47 @@
       </div>
     </section>
 
+    <!-- 공지사항 미니 게시판 -->
+    <section id="notice-board" class="content-section">
+      <div class="section-heading">
+        <span class="section-tag">NOTICE BOARD</span>
+        <h2 class="section-title">새 소식 및 주요 공지</h2>
+        <p class="section-sub">배차 안내와 주요 소식을 빠르게 확인하실 수 있습니다.</p>
+      </div>
+
+      <div class="notice-split">
+        <!-- 절반 크기로 들어가는 공지사항 표 -->
+        <div class="notice-table-card">
+          <div class="notice-card-header">
+            <h3 class="notice-card-title">공지사항</h3>
+            <span class="notice-count" id="noticeCount">총 4건</span>
+          </div>
+
+          <div class="notice-table-wrap">
+            <table class="notice-table" aria-label="공지사항 목록">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">제목</th>
+                  <th scope="col">등록일</th>
+                </tr>
+              </thead>
+              <tbody id="noticeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 선택된 공지사항을 간단히 미리 보는 둥근 카드 -->
+        <aside class="notice-detail-card" id="noticeDetailCard" aria-live="polite"></aside>
+      </div>
+    </section>
+
+
     <section id="inquiry">버스대절 문의하기</section>
     <section id="location">오시는 길</section>
   </main>
+
+
 
   <!-- 3. 하단 구역 -->
   <footer>
