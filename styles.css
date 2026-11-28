@@ -626,102 +626,181 @@ body {
   }
 }
 
-/* 오시는 길 */
-.location-layout {
+/* 오시는 길 (배경 이미지 + 글래스 카드) */
+.location-banner {
+  border-radius: 40px;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, rgba(14, 33, 24, 0.84) 0%, rgba(20, 48, 35, 0.68) 55%, rgba(14, 33, 24, 0.82) 100%),
+    url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=80') center / cover no-repeat;
+  box-shadow: 0 22px 44px rgba(18, 42, 31, 0.14);
+}
+
+.location-banner-overlay {
+  padding: 56px 44px;
+  color: #ffffff;
+}
+
+.location-banner-head {
+  max-width: 620px;
+  margin-bottom: 32px;
+}
+
+.location-banner-tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.location-banner-title {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.location-banner-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.location-glass-grid {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 24px;
-  align-items: stretch;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
 }
 
-.location-info-card,
-.location-map-card {
-  background-color: #ffffff;
-  border-radius: 32px;
+.location-glass-card {
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 28px;
   padding: 28px;
-  box-shadow: 0 12px 26px rgba(24, 78, 54, 0.06);
-  border: 1px solid rgba(28, 41, 34, 0.06);
 }
 
-.location-name {
+.glass-card-title {
   margin: 0 0 18px;
-  font-size: 22px;
-  color: #17261e;
+  font-size: 20px;
+  color: #ffffff;
 }
 
-.location-list {
+.glass-info-list {
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.location-row {
+.glass-info-row {
   display: grid;
-  grid-template-columns: 88px 1fr;
+  grid-template-columns: 84px 1fr;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(28, 41, 34, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   font-size: 14px;
   line-height: 1.55;
 }
 
-.location-row:last-child {
+.glass-info-row:last-child {
   border-bottom: none;
   padding-bottom: 0;
 }
 
-.location-row dt {
+.glass-info-row dt {
   font-weight: 700;
-  color: #184e36;
+  color: #bde3ce;
 }
 
-.location-row dd {
+.glass-info-row dd {
   margin: 0;
-  color: #36473e;
+  color: rgba(255, 255, 255, 0.94);
 }
 
-.location-map-card {
-  display: flex;
-  background: linear-gradient(145deg, #f2f7f4 0%, #e4efe9 100%);
-}
-
-.map-placeholder {
-  width: 100%;
-  border-radius: 24px;
-  background-color: rgba(255, 255, 255, 0.78);
-  padding: 28px 24px;
+.location-action-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.action-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #bde3ce;
+  margin-bottom: 8px;
+}
+
+.action-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.location-btn-group {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
-.map-pin {
-  font-size: 28px;
-}
-
-.map-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: #17261e;
-}
-
-.map-desc {
-  margin: 0 0 6px;
+.glass-btn-solid,
+.glass-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
   font-size: 14px;
-  line-height: 1.6;
-  color: #4b5d53;
-}
-
-.map-cta {
+  font-weight: 700;
   text-decoration: none;
-  display: inline-block;
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
+.glass-btn-solid {
+  background-color: #ffffff;
+  color: #184e36;
+}
+
+.glass-btn-solid:hover {
+  background-color: #e4efe9;
+  transform: translateY(-1px);
+}
+
+.glass-btn-outline {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+
+.glass-btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+  .location-banner-overlay {
+    padding: 36px 24px;
+  }
+
+  .location-banner-title {
+    font-size: 26px;
+  }
+
+  .location-glass-grid {
+    grid-template-columns: 1fr;
+  }
+}
 /* 하단 푸터 */
 .site-footer {
   margin-top: 84px;
