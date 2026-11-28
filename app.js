@@ -88,13 +88,6 @@ const menuData = {
         heading: '버스 대절 자주 묻는 질문',
         desc: '견적 산출 기준, 경유지 추가, 예약 변경 및 취소 규정 등 궁금증을 빠르게 해결하세요.',
         point: '인원·일정·노선별 맞춤 안내 제공'
-      },
-      {
-        label: '버스대절 문의하기',
-        badge: 'INQUIRY',
-        heading: '빠르고 간편한 버스 대절 견적 문의',
-        desc: '출발일, 탑승 인원, 노선과 연락처를 입력하시면 담당자가 확인 후 안내해 드립니다.',
-        point: '메인 버스대절 문의하기 표에서 바로 작성 가능'
       }
     ]
   }
@@ -393,3 +386,41 @@ if (inquiryForm && inquiryResult) {
     inquiryResult.innerHTML = '';
   });
 }
+
+const inquiryModal = document.getElementById('inquiryModal');
+const closeInquiryModalBtn = document.getElementById('closeInquiryModal');
+const openInquiryTriggers = document.querySelectorAll('[data-open-inquiry]');
+
+function openInquiryModal() {
+  if (!inquiryModal) return;
+  inquiryModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeInquiryModal() {
+  if (!inquiryModal) return;
+  inquiryModal.hidden = true;
+  document.body.style.overflow = '';
+}
+
+openInquiryTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', openInquiryModal);
+});
+
+if (closeInquiryModalBtn) {
+  closeInquiryModalBtn.addEventListener('click', closeInquiryModal);
+}
+
+if (inquiryModal) {
+  inquiryModal.addEventListener('click', (event) => {
+    if (event.target === inquiryModal) {
+      closeInquiryModal();
+    }
+  });
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && inquiryModal && !inquiryModal.hidden) {
+    closeInquiryModal();
+  }
+});

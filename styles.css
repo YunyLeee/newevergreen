@@ -861,3 +861,123 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* 버스대절 문의 팝업(모달) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(14, 28, 21, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-radius: 36px;
+  padding: 32px;
+  box-shadow: 0 28px 60px rgba(14, 28, 21, 0.28);
+  animation: modalPop 0.2s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  color: #17261e;
+}
+
+.modal-sub {
+  margin: 0;
+  font-size: 14px;
+  color: #4b5d53;
+}
+
+.modal-close-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: #eef3f0;
+  color: #17261e;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background-color: #dce6e0;
+}
+
+.nav-cta-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.glass-btn-solid {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 상단 버스대절 문의하기 단독 초록 버튼 */
+.nav-item-cta {
+  margin-left: 24px; /* 회사소개·소식공고·이용안내 그룹과 간격 띄우기 */
+  display: flex;
+  align-items: center;
+}
+
+.nav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 999px;
+  background-color: #184e36 !important;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(24, 78, 54, 0.24);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.nav-cta-btn:hover {
+  background-color: #113b28 !important;
+  transform: translateY(-1px);
+}
