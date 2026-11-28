@@ -114,8 +114,55 @@
       </div>
     </section>
 
+    <!-- 버스대절 문의하기 표 -->
+    <section id="inquiry" class="content-section">
+      <div class="section-heading">
+        <span class="section-tag">CHARTER INQUIRY</span>
+        <h2 class="section-title">버스대절 문의하기</h2>
+        <p class="section-sub">일정과 인원, 연락처를 남겨주시면 맞춤 배차 안내를 도와드립니다.</p>
+      </div>
 
-    <section id="inquiry">버스대절 문의하기</section>
+      <form class="inquiry-card" id="inquiryForm">
+        <div class="inquiry-table-wrap">
+          <table class="inquiry-table" aria-label="버스대절 문의 입력 표">
+            <tbody>
+              <tr>
+                <th scope="row"><label for="inqDate">출발일</label></th>
+                <td><input type="date" id="inqDate" name="date" required /></td>
+                <th scope="row"><label for="inqPeople">예상 인원</label></th>
+                <td><input type="number" id="inqPeople" name="people" min="1" placeholder="예: 35" required /></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="inqOrigin">출발지</label></th>
+                <td><input type="text" id="inqOrigin" name="origin" placeholder="예: 광주광역시 서구" required /></td>
+                <th scope="row"><label for="inqDest">도착지 / 경유지</label></th>
+                <td><input type="text" id="inqDest" name="destination" placeholder="예: 여수엑스포역 인근" required /></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="inqName">성함 / 단체명</label></th>
+                <td><input type="text" id="inqName" name="name" placeholder="예: 홍길동 / 에버그린산악회" required /></td>
+                <th scope="row"><label for="inqPhone">연락처</label></th>
+                <td><input type="tel" id="inqPhone" name="phone" placeholder="예: 010-1234-5678" required /></td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="inqMemo">상세 문의</label></th>
+                <td colspan="3">
+                  <textarea id="inqMemo" name="memo" rows="3" placeholder="출발 시간, 일정 특징, 요청 사항 등을 편하게 적어 주세요."></textarea>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="inquiry-actions">
+          <button type="reset" class="btn-secondary">초기화</button>
+          <button type="submit" class="btn-primary">문의 접수하기</button>
+        </div>
+
+        <div class="inquiry-result" id="inquiryResult" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
     <section id="location">오시는 길</section>
   </main>
 

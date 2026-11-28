@@ -364,3 +364,32 @@ if (noticeTableBody && noticeDetailCard) {
 
   renderNoticeDetail(noticeData[0]);
 }
+
+const inquiryForm = document.getElementById('inquiryForm');
+const inquiryResult = document.getElementById('inquiryResult');
+
+if (inquiryForm && inquiryResult) {
+  inquiryForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const date = document.getElementById('inqDate').value;
+    const people = document.getElementById('inqPeople').value;
+    const origin = document.getElementById('inqOrigin').value.trim();
+    const destination = document.getElementById('inqDest').value.trim();
+    const name = document.getElementById('inqName').value.trim();
+    const phone = document.getElementById('inqPhone').value.trim();
+    const memo = document.getElementById('inqMemo').value.trim();
+
+    inquiryResult.hidden = false;
+    inquiryResult.innerHTML = `
+      <strong>문의 내용이 정리되었습니다.</strong><br />
+      <strong>${name}</strong> (${phone}) · 출발일 <strong>${date}</strong> · 예상 <strong>${people}명</strong><br />
+      노선: <strong>${origin} → ${destination}</strong>${memo ? `<br />메모: ${memo}` : ''}
+    `;
+  });
+
+  inquiryForm.addEventListener('reset', () => {
+    inquiryResult.hidden = true;
+    inquiryResult.innerHTML = '';
+  });
+}
