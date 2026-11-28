@@ -60,13 +60,16 @@
 
 >  3-1 구현화면
 
-![image-20261127080141813](C:\Users\haebo\Desktop\new_evergreen\assets\image-20261127080141813.png)
+![image-20261127080141813](.assets/image-20261127080141813.png)
 
 4. 상단메뉴와 첫화면 뼈대 채우기
    - 상단 메뉴(큰 틀) -> 첫화면 히어로 카드(분위기 둥근느낌)
 
-![image-20261128162523024](C:\Users\haebo\Desktop\new_evergreen\assets\image-20261128162523024.png)
+![image-20261128162523024](./assets/image-20261128162523024.png)
 
 
 
 4-1 밋밋한 화면에서 styles.css를 적용하여 스타일 적용하기
+
+![image-20261128164442853](./assets/image-20261128164442853.png)
+
