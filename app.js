@@ -169,3 +169,81 @@ headerEl.addEventListener('mouseleave', () => {
   megaPanel.classList.remove('is-open');
   activeGroup = null;
 });
+
+const businessData = [
+  {
+    num: '01',
+    title: '기업 통근·셔틀',
+    desc: '출퇴근 시간대와 노선에 맞춘 정기 차량 운영으로 임직원의 편리하고 안전한 이동을 지원합니다.',
+    highlight: '고정 노선 관리 · 정시 출발 중심 운영'
+  },
+  {
+    num: '02',
+    title: '학교 체험학습·수학여행',
+    desc: '학생 안전 기준과 동선 효율을 고려한 차량 배차로 현장학습과 단체 이동을 든든하게 뒷받침합니다.',
+    highlight: '안전 점검 강화 · 인원별 맞춤 차량 구성'
+  },
+  {
+    num: '03',
+    title: '국내외 단체관광',
+    desc: '풍경과 휴식이 어우러지는 여행 일정에 맞춰 쾌적한 승차감과 여유로운 이동 흐름을 제공합니다.',
+    highlight: '장거리·다일정 투어 대응 · 맞춤 일정 조율'
+  },
+  {
+    num: '04',
+    title: '관공서·기관 행사',
+    desc: '세미나, 워크숍, 공식 행사 등 다중 인원이 함께 이동하는 일정에 차질 없는 배차를 진행합니다.',
+    highlight: '다수 차량 연계 배차 · 현장 일정 밀착 대응'
+  },
+  {
+    num: '05',
+    title: '웨딩·가족·모임 대절',
+    desc: '하객 수송, 가족 여행, 동호회 모임 등 소중한 날의 이동을 편안하고 품격 있게 연결합니다.',
+    highlight: '출발·경유·복귀 시간 유연 조율'
+  },
+  {
+    num: '06',
+    title: 'VIP·맞춤 의전 운행',
+    desc: '초청 인사 및 주요 방문객을 위해 정숙성과 세심한 안내를 갖춘 맞춤형 이동 서비스를 제공합니다.',
+    highlight: '사전 동선 점검 · 프라이빗 안내 지원'
+  }
+];
+
+const businessList = document.getElementById('businessList');
+const businessDetail = document.getElementById('businessDetail');
+
+function renderBusinessDetail(item) {
+  businessDetail.innerHTML = `
+    <span class="business-num">FIELD ${item.num}</span>
+    <h3 class="business-heading">${item.title}</h3>
+    <p class="business-desc">${item.desc}</p>
+    <p class="business-highlight">${item.highlight}</p>
+  `;
+}
+
+if (businessList && businessDetail) {
+  businessData.forEach((item, idx) => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'business-btn' + (idx === 0 ? ' is-active' : '');
+    btn.textContent = `${item.num}. ${item.title}`;
+
+    btn.addEventListener('mouseenter', () => {
+      businessList.querySelectorAll('.business-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderBusinessDetail(item);
+    });
+
+    btn.addEventListener('click', () => {
+      businessList.querySelectorAll('.business-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderBusinessDetail(item);
+    });
+
+    li.appendChild(btn);
+    businessList.appendChild(li);
+  });
+
+  renderBusinessDetail(businessData[0]);
+}
